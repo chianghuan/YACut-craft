@@ -1,4 +1,10 @@
-# YACut Craft
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/wordmark-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/wordmark-light.svg">
+    <img alt="YACut Craft" src="./assets/wordmark-light.svg" height="54">
+  </picture>
+</p>
 
 **Open-source editorial craft, visual taste, pacing grammar, and industry editing templates for AI video-editing agents.**
 
@@ -75,6 +81,10 @@ npx skills add chianghuan/YACut-craft
 YACut-craft/
 ├── LICENSE
 ├── README.md
+├── assets/
+│   ├── logo.svg
+│   ├── wordmark-dark.svg
+│   └── wordmark-light.svg
 └── skills/
     └── yacut-craft/
         ├── SKILL.md
