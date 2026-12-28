@@ -8,6 +8,8 @@
 
 > 面向 AI 视频剪辑智能体的开源剪辑美学、镜头节奏、标准化 SOP 与行业模板库（Pure-Markdown `agentskills.io` Skill）
 
+**简体中文** · [English](./README.en.md)
+
 ![Status](https://img.shields.io/badge/status-pre--1.0%20WIP-orange)
 ![Format](https://img.shields.io/badge/format-agentskills.io-blue)
 [![License](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
@@ -86,6 +88,7 @@ npx skills add chianghuan/YACut-craft
 YACut-craft/
 ├── LICENSE
 ├── README.md
+├── README.en.md
 ├── assets/
 │   ├── logo.svg
 │   ├── wordmark-dark.svg
