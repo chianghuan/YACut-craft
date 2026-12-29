@@ -31,36 +31,34 @@ YACut 生态将**渲染引擎**、**Agent 执行插件**与**剪辑美学技艺*
 | :--- | :--- | :--- |
 | **[YACut-cli](https://github.com/chianghuan/YACut-cli)** | 跨全端 C++20 确定性音视频、色彩管理与 GPU 渲染引擎（`yacut` CLI / SDK） | AGPLv3 / Commercial |
 | **[YACut-plugin](https://github.com/chianghuan/YACut-plugin)** | Agent 执行技能（`yacut-editor`）、Draft v1 规范参考与 Review Deck MCP | MIT |
-| **[YACut-craft](https://github.com/chianghuan/YACut-craft)** *（本仓库）* | 纯 Markdown 剪辑美学技能（`yacut-craft`）：审美红线、节奏分镜 SOP 与行业模板库 | **MIT** |
-
-> `YACut-craft` 既可与 `YACut-plugin` + `YACut-cli` 深度配合，也可作为独立剪辑技艺 Skill 复用于任意 AI 视频剪辑工作流。
+| **[YACut-craft](https://github.com/chianghuan/YACut-craft)** *（本仓库）* | 纯 Markdown 剪辑美学技能（`yacut-craft`）：审美红线、快慢分流导演 SOP 与行业模板库 | **MIT** |
 
 ---
 
 ## 核心内容
 
 ### 1. 剪辑审美与视觉红线（[`aesthetic-guardrails.md`](skills/yacut-craft/references/aesthetic-guardrails.md)）
-- **画幅完整性红线**：严格限制裁切放大上限 `scale <= 1.8x`；当 `16:9` / `2.35:1` 横屏素材进入 `9:16` 竖屏画布时，默认采用 **3-Zone 竖屏构图方案**（中间完整无裁切展示主体，上方放标题钩子，下方安全区放字幕，可选底层低透明度氛围背景），杜绝 3x–4x 强行放大裁坏人脸。
-- **剪辑克制（Anti-AI-Slop）**：默认使用干净的硬切（Hard Cut）；转场必须有叙事动机（如 `cross_dissolve` 300–600 ms）；同一时刻只保留一个视觉焦点特效；片头标题在主转场前淡出，动效使用 `ease_out` 进场、`ease_in` 出场。
-- **排版、配色与安全区纪律**：1 种中性主色（`#FFFFFFFF`）+ 最多 1 种克制点缀色；优先使用高对比度半透底条或细描边；严格避让 `9:16` 平台 UI 区域（顶部 `>12%`、底部 `>16%`、右侧 `>12%`），绝不遮挡人物面部。
-- **诚实反馈冲突**：在编写时间线前主动指出真实素材/需求冲突（横竖画幅矛盾、画风割裂、字幕文案不匹配、转场余量不足），而不是强行凑合。
-- **主体可读性一票否决门（Veto Gates）**：导出前视觉自检硬标准，绝不以“画面不是全黑”作为通过依据。
+- **双向画幅完整性与清晰度红线**：严格限制裁切放大上限 `scale <= 1.8x`；`16:9` / `2.35:1` 横屏入 `9:16` 竖屏默认采用 **3-Zone 竖屏构图方案**；`16:9` 横屏成片混入零星 `9:16` 竖屏手机素材时，快切蒙太奇优先剔除异构画幅，核心叙事素材采用双联/三联分屏或暗化氛围底衬（拒绝裸黑边与 3x 强裁）；录屏/高密度文字画面全程锁定 `>= 1080p` 清晰度。
+- **剪辑克制与动态 `.yafx` 转场体系（Anti-AI-Slop）**：默认使用干净的硬切（Hard Cut）；所有转场（含 `cross_dissolve.yafx`）均为可扩展 `.yafx` 包而非固定枚举——Agent 可按镜头运动方向、色调与叙事动机选择合适的已有 `.yafx` 转场，或在剪辑时**按需动态生成定制 `.yafx` 转场**，并保持整片 1–2 种统一的转场视觉语言；章节标题直接叠加于建立镜头画面上（拒绝生硬死板的全黑底标题卡）；同一时刻只保留一个视觉焦点特效；片头标题在主转场前淡出，动效使用 `ease_out` 进场、`ease_in` 出场。
+- **排版、配色与安全区纪律**：1 种中性主色（`#FFFFFFFF`）+ 最多 1 种克制点缀色；优先使用高对比度半透底条或细描边；严格避让 `9:16` 平台 UI 区域（顶部 `>12%`、底部 `>16%`、右侧 `>12%`），绝不遮挡人物面部或录屏操作焦点。
+- **诚实反馈冲突与零脑补红线**：在编写时间线前主动指出真实素材/需求冲突；无台词旁注只写肉眼可见事实，严禁替用户编造未说出口的心理、情节或假数据（演示占位标“示意”）。
+- **代表性构图一票否决门（Veto Gates）**：通过 1 张概览网格 + 1–3 张代表性内容定妆帧审查主体清晰度、人脸/UI 遮挡、字幕对比度与影调连续性，绝不以“画面不是全黑”作为通过依据。
 
-### 2. 镜头节奏与标准化剪辑 SOP（[`pacing-and-storyboard.md`](skills/yacut-craft/references/pacing-and-storyboard.md)）
-- **标准化剪辑 SOP**：媒体感知（Perceive）→ 题材分类（Classify）→ 剪辑脚本规划（Edit Script）→ 时间线编写（Author）→ 离线校验（Validate）→ 视觉否决自检（Inspect）→ 导出（Export）。
-- **注意力结构**：**黄金开场 Hook（0–3 s）→ 主体推进 Body → 情绪收束 / CTA**。
-- **剪辑语法**：硬切、动作剪辑、跳切遮盖（B-roll / 1.10x–1.18x 轻度推近）、景别递进，以及自然流畅的 **J-Cut / L-Cut** 声画错位桥接。
-- **音画节拍与混音规范**：音乐瞬态卡点（提前 0–50 ms 更有节奏感）、人声保留 `40–80 ms` 自然气口与 `15–30 ms` 微淡入淡出、人声下 BGM 自动避让（`-24` 至 `-30 dB`）与 `-14 LUFS` 平台响度目标。
-- **标准 Edit Script 模板**：可直接复用的 Markdown 分镜与时间线表格，内置源素材余量（Handle）核算与关键帧抽检时间点。
+### 2. 快慢通道分流与剪前六步导演漏斗（[`pacing-and-storyboard.md`](skills/yacut-craft/references/pacing-and-storyboard.md)）
+- **快慢双通道自适应**：源素材 `<= 3` 段、总原始时长 `<= 3 分钟` 且诉求明确时走 **Fast-Path 轻量快通道**（5–8 行微型计划直达初剪预览）；多素材、长素材或开放式创作走**完整六步导演漏斗**。
+- **先文本/ASR 初筛，后按需看图**：先批量扫元数据与音频信号，优先复用外挂字幕或提取轻量音频交由大模型生成**逐字词级（Word-Level）字幕**，在纯文本层完成废片/口令/NG 去重初筛，再对入围镜头采样视觉网格图并完成角色定级（`Hero / A-roll / B-roll / Reject`）→ **主题推测 → 确定调性 → 素材精选 → 定故事线（不可打乱因果测试 + 同场景聚合）→ 定节奏编排**。
+- **语音防截断与段落级平稳混音**：统一区分波形直切留白（`40–80 ms`）与逐字词 ASR 留白（前 `80–120 ms` / 后 `150–220 ms`）及 `15–30 ms` 微淡入淡出；口播片段按实测 LUFS 公式配平增益，BGM 采用段落级两档平稳线性包络（拒绝逐句过山车关键帧），并在交付时默认停靠交互审片台（不自动直接导出）。
+- **标准 Edit Script 模板**：可直接复用的 Markdown 分镜与时间线表格，内置压缩比、源素材余量（Handle）核算与关键帧抽检时间点。
 
 ### 3. 行业模板目录（`skills/yacut-craft/references/templates/`）
 
 | 行业模板 | 英文标识 | 文档 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **口播快剪** | Talking-Head Fast Cut | [`talking-head.md`](skills/yacut-craft/references/templates/talking-head.md) | 知识科普、观点口播、教程讲解、创始人更新 |
+| **口播快剪** | Talking-Head Fast Cut | [`talking-head.md`](skills/yacut-craft/references/templates/talking-head.md) | 知识科普、观点口播、评论解读、创始人更新 |
 | **9:16 竖屏混剪** | 9:16 Vertical Reel | [`vertical-reel.md`](skills/yacut-craft/references/templates/vertical-reel.md) | 抖音 / TikTok / Reels / Shorts 卡点混剪与多画幅素材混排 |
-| **Vlog 叙事** | Narrative Vlog | [`vlog.md`](skills/yacut-craft/references/templates/vlog.md) | 旅行记录、日常故事、幕后花絮（保留自然气口、环境声与 J/L-Cut） |
-| **品牌/产品宣传片** | Brand & Product Promo | [`brand-promo.md`](skills/yacut-craft/references/templates/brand-promo.md) | 产品发布、SaaS 演示、商业广告与品牌形象片 |
+| **Vlog 叙事** | Narrative Vlog | [`vlog.md`](skills/yacut-craft/references/templates/vlog.md) | 旅行记录、日常故事、幕后花絮（双片头范式、反流水账章节、环境声与 BGM 风格映射） |
+| **品牌/产品宣传片** | Brand & Product Promo | [`brand-promo.md`](skills/yacut-craft/references/templates/brand-promo.md) | 产品发布、商业广告与品牌形象片 |
+| **教程与录屏讲解** | Tutorial & Screencast | [`tutorial-screencast.md`](skills/yacut-craft/references/templates/tutorial-screencast.md) | 编程/IDE 实操、软件 SaaS 教学、工作流演示（`>= 1080p` 字体锐度保护与等待段倍速压缩） |
 
 ---
 
@@ -103,7 +101,8 @@ YACut-craft/
                 ├── talking-head.md
                 ├── vertical-reel.md
                 ├── vlog.md
-                └── brand-promo.md
+                ├── brand-promo.md
+                └── tutorial-screencast.md
 ```
 
 ---
@@ -115,12 +114,12 @@ YACut-craft/
 1. **纯 Markdown 交付**：在 `skills/yacut-craft/references/templates/<template-slug>.md` 新增单一自包含文件，不引入二进制资产、外部图床或专有引擎绑定。
 2. **遵循标准模板结构**：
    - **交付规格（Deliverable Spec）**：画幅比例、帧率、典型时长、响度目标（LUFS）。
-   - **结构与节奏拆解**：带时间窗口的 Hook → Body → Payoff/CTA 节拍表。
+   - **结构与节奏拆解**：区分生理感知边界与内容/音乐驱动弹性片长的 Hook → Body → Payoff/CTA 结构拆解。
    - **剪辑与转场语法**：切点类型、J/L-Cut、B-roll / 推近与转场克制规则。
    - **音频与混音纪律**：人声/环境声平衡、BGM 避让层级与音效克制原则。
    - **视觉排版与安全区**：字体层级、字幕位置与横竖画幅冲突回落方案（遵守 `scale <= 1.8x`）。
    - **题材专属避坑清单**：该行业常见的 AI-Slop 误区。
-   - **Edit Script 骨架与抽检点**：可复用时间线表格 + 2–4 个 Step 6 视觉自检时间戳。
+   - **弹性分幕骨架与代表性定妆抽检点**：不写死绝对总时长的分幕槽位骨架表（避免数字锚定）+ 3 个代表性构图/字幕自检点。
 3. **注册模板入口**：在 `skills/yacut-craft/SKILL.md` 的模板选择表和本 `README.md` 的行业模板目录中补充对应条目。
 4. **保持精炼**：单份模板控制在 ~100–160 行，面向 Agent 可直接执行。
 

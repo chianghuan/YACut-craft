@@ -31,36 +31,34 @@ The YACut ecosystem separates **rendering mechanics**, **agent execution**, and 
 | :--- | :--- | :--- |
 | **[YACut-cli](https://github.com/chianghuan/YACut-cli)** | Cross-platform C++20 deterministic video/audio/color/GPU rendering engine (`yacut` CLI / SDK) | AGPLv3 / Commercial |
 | **[YACut-plugin](https://github.com/chianghuan/YACut-plugin)** | Agent execution skill (`yacut-editor`), Draft v1 schema references, & Review Deck MCP | MIT |
-| **[YACut-craft](https://github.com/chianghuan/YACut-craft)** *(this repo)* | Pure-Markdown editorial craft skill (`yacut-craft`): aesthetic guardrails, pacing SOP, & industry templates | **MIT** |
-
-> `YACut-craft` pairs seamlessly with `YACut-plugin` + `YACut-cli`, and also works standalone in **any** AI video-editing workflow.
+| **[YACut-craft](https://github.com/chianghuan/YACut-craft)** *(this repo)* | Pure-Markdown editorial craft skill (`yacut-craft`): aesthetic guardrails, fast/full director SOP, & industry templates | **MIT** |
 
 ---
 
 ## What's Inside
 
 ### 1. Aesthetic Guardrails ([`aesthetic-guardrails.md`](skills/yacut-craft/references/aesthetic-guardrails.md))
-- **Aspect-Ratio Integrity**: Enforces a hard `scale <= 1.8x` crop ceiling; when `16:9` or `2.35:1` landscape footage enters a `9:16` vertical canvas, defaults to the **3-Zone Framed Vertical Layout** (uncropped hero shot in the center band, hook title above, captions in the lower safe zone, optional low-opacity atmospheric backdrop) instead of blurry 3x–4x crops that slice off faces.
-- **Editorial Restraint (Anti-AI-Slop)**: Defaults to clean hard cuts; requires clear narrative intent for transitions (`cross_dissolve` 300–600 ms); enforces one focal effect at a time; fades opening titles out before major transitions and uses natural `ease_out` / `ease_in` curves.
-- **Typography, Color & Safe-Zone Discipline**: 1 neutral primary color (`#FFFFFFFF`) + at most 1 restrained accent; high-contrast legibility pills or thin strokes; strict `9:16` platform UI safe zones (top `>12%`, bottom `>16%`, right `>12%`) and zero face overlap.
-- **Honest Conflict Pushback**: Flags real asset/prompt conflicts (aspect-ratio clashes, tonal mismatches, unrelated subtitles, insufficient transition handles) *before* authoring the timeline.
-- **Subject-Readability Veto Gates**: Hard pass/fail pre-export visual inspection checklist — never passes an edit merely because pixels are not black.
+- **Bidirectional Aspect-Ratio Integrity & UI Clarity**: Enforces a hard `scale <= 1.8x` crop ceiling; defaults `16:9` / `2.35:1` footage in `9:16` canvases to the **3-Zone Framed Vertical Layout**; handles stray `9:16` phone clips inside `16:9` projects (excludes from fast landscape montages, or frames essential dialogue clips via diptych/triptych or dimmed backdrop rather than raw pillarboxes); protects `>= 1080p` sharpness on text-dense screen captures.
+- **Editorial Restraint & Dynamic `.yafx` Transitions (Anti-AI-Slop)**: Defaults to clean hard cuts; treats transitions as an open, programmable `.yafx` vocabulary (including `cross_dissolve.yafx`) rather than a fixed enum—agents either select a fitting `.yafx` package or **dynamically author custom `.yafx` transitions on demand** matched to shot motion, lighting, and genre while keeping 1–2 cohesive styles per film; overlays chapter titles onto live establishing shots (no dead full-black intertitle slates); enforces one focal effect at a time; fades opening titles out before major transitions with `ease_out` / `ease_in` curves.
+- **Typography, Color & Safe-Zone Discipline**: 1 neutral primary color (`#FFFFFFFF`) + at most 1 restrained accent; high-contrast legibility pills or thin strokes; strict `9:16` platform UI safe zones (top `>12%`, bottom `>16%`, right `>12%`) and zero overlap with faces or active UI targets.
+- **Honest Conflict Pushback & Anti-Fabrication**: Flags real asset/prompt conflicts *before* authoring the timeline; prohibits inventing unrecorded emotions, plot events, or metrics in captions (marking illustrative placeholders explicitly).
+- **Composition & Subject-Readability Veto Gates**: Reviews 1 overview contact sheet + `1–3` representative content frames for subject sharpness, face/UI clearance, caption contrast, and color continuity.
 
-### 2. Shot Pacing & Standardized Editing SOP ([`pacing-and-storyboard.md`](skills/yacut-craft/references/pacing-and-storyboard.md))
-- **Standardized Editing SOP**: Perceive → Classify → Plan Edit Script → Author → Validate → Visual Veto Inspect → Export.
-- **Attention Architecture**: **Hook (0–3 s) → Body (escalation & rhythm) → Payoff / CTA**.
-- **Cut Grammar**: Hard cuts, action cuts, jump-cut management (B-roll / subtle `1.10x–1.18x` punch-ins), shot-scale progression, and seamless **J-cuts / L-cuts**.
-- **Audio-Visual Beat Alignment & Mixing**: Musical transient cutting (0–50 ms anticipation), natural `40–80 ms` speech breath padding with `15–30 ms` micro-fades, smooth BGM ducking (`-24` to `-30 dB` under dialogue), and `-14 LUFS` platform loudness targets.
-- **Standard Edit Script Format**: Copy-pasteable Markdown storyboard and timeline table with source handle verification and Step 6 inspection checkpoints.
+### 2. Fast/Full Routing & 6-Step Pre-Edit Director Funnel ([`pacing-and-storyboard.md`](skills/yacut-craft/references/pacing-and-storyboard.md))
+- **Fast-Path vs. Full Director Routing**: Uses a lightweight 5–8 line Mini Edit Plan when clips `<= 3`, cumulative raw duration `<= 3 min`, and user intent is explicit; runs the full 6-step Director Funnel for multi-clip, longer, or open-ended creative projects.
+- **Text/ASR-First Footage Triage**: Batch-scans metadata & audio first, reuses external subtitles or extracts `16 kHz` audio for **multimodal LLM word-level transcription**, prunes misfires/cues/retakes in text, then samples visual contact sheets only for shortlisted shots (`Hero / A-roll / B-roll / Reject`) → **Theme Inference → Tone Lock → Shot Curation → Un-Shuffleable Storyline (with scene aggregation) → Pacing Wave**.
+- **Unified Speech Padding & Clean Section Mixing**: Distinguishes waveform-edge padding (`40–80 ms`) from word-ASR padding (`80–120 ms` pre / `150–220 ms` post) with `15–30 ms` micro-fades; levels spoken clips via measured LUFS gain formula, applies a clean 2-state section BGM envelope, and stops at interactive preview by default rather than auto-exporting.
+- **Standard Edit Script Format**: Copy-pasteable Markdown storyboard and timeline table with compression ratios, source handle verification, and Step 6 inspection checkpoints.
 
 ### 3. Industry Templates Catalog (`skills/yacut-craft/references/templates/`)
 
 | Template | Chinese Scenario | File | Best For |
 | :--- | :--- | :--- | :--- |
-| **Talking-Head Fast Cut** | 口播快剪 | [`talking-head.md`](skills/yacut-craft/references/templates/talking-head.md) | Knowledge sharing, commentary, tutorials, founder updates |
+| **Talking-Head Fast Cut** | 口播快剪 | [`talking-head.md`](skills/yacut-craft/references/templates/talking-head.md) | On-camera knowledge sharing, commentary, reviews, founder updates |
 | **9:16 Vertical Reel** | 9:16 竖屏混剪 | [`vertical-reel.md`](skills/yacut-craft/references/templates/vertical-reel.md) | Douyin / TikTok / Reels / Shorts beat-synced highlights & mixed-aspect montages |
-| **Narrative Vlog** | Vlog 叙事 | [`vlog.md`](skills/yacut-craft/references/templates/vlog.md) | Travel stories, daily life, behind-the-scenes diaries with J/L cuts & natural room tone |
-| **Brand & Product Promo** | 品牌/产品宣传片 | [`brand-promo.md`](skills/yacut-craft/references/templates/brand-promo.md) | Product launches, SaaS demos, commercials, hero brand films |
+| **Narrative Vlog** | Vlog 叙事 | [`vlog.md`](skills/yacut-craft/references/templates/vlog.md) | Travel stories, daily life, behind-the-scenes diaries (dual cold-open archetypes, chapter curation, BGM style matrix) |
+| **Brand & Product Promo** | 品牌/产品宣传片 | [`brand-promo.md`](skills/yacut-craft/references/templates/brand-promo.md) | Product launches, commercials, hero brand films |
+| **Tutorial & Screencast** | 教程与录屏讲解 | [`tutorial-screencast.md`](skills/yacut-craft/references/templates/tutorial-screencast.md) | Coding/IDE walkthroughs, SaaS & software tutorials (`>= 1080p` UI text clarity & wait/typing speed compression) |
 
 ---
 
@@ -103,7 +101,8 @@ YACut-craft/
                 ├── talking-head.md
                 ├── vertical-reel.md
                 ├── vlog.md
-                └── brand-promo.md
+                ├── brand-promo.md
+                └── tutorial-screencast.md
 ```
 
 ---
@@ -115,12 +114,12 @@ Community PRs for new vertical templates (e.g., *podcast clips*, *game highlight
 1. **Pure Markdown Only**: Add a single self-contained file under `skills/yacut-craft/references/templates/<template-slug>.md` — no binaries, external image hotlinks, or proprietary engine lock-in.
 2. **Follow the Standard Template Structure**:
    - **Deliverable Spec**: Aspect ratio, FPS, typical duration, loudness target (LUFS).
-   - **Structure & Pacing Breakdown**: Timestamped Hook → Body → Payoff/CTA beat sheet.
+   - **Structure & Pacing Breakdown**: Elastic Hook → Body → Payoff/CTA structure separating perceptual micro-bounds from content-/music-driven runtime.
    - **Cut Grammar & Transitions**: Cut types, J/L cuts, B-roll / punch-in, and transition restraint rules.
    - **Audio & Mixing Discipline**: Speech/ambient balance, BGM ducking levels, and SFX restraint.
    - **Visual Layout & Safe Zones**: Typography hierarchy, subtitle placement, and aspect-mismatch fallback (`scale <= 1.8x`).
    - **Genre-Specific Anti-Patterns**: Concrete AI-slop mistakes to avoid.
-   - **Edit Script Skeleton & Checkpoints**: Copy-pasteable timeline table + 2–4 Step 6 verification timestamps.
+   - **Elastic Phase Skeleton & Representative Checkpoints**: Duration-agnostic phase/slot skeleton table + 3 representative composition/caption checkpoints.
 3. **Register Your Template**: Add a row to the template selection table in `skills/yacut-craft/SKILL.md` and the catalog tables in `README.md` / `README.en.md`.
 4. **Stay Lean**: Target ~100–160 lines per template so agents can execute it directly without context bloat.
 

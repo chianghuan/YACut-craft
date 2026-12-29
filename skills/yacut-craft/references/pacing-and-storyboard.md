@@ -1,108 +1,118 @@
-# Shot Pacing, Cut Grammar & Standardized Edit Script SOP
+# Pre-Edit Director Funnel, Shot Pacing & Standardized Edit Script SOP
 
-Great pacing makes a 60-second edit feel effortless and a 3-minute edit feel engaging. Use this guide to turn raw media observations into a disciplined **Edit Script** before authoring any timeline.
-
----
-
-## 1. Standardized Editing SOP
-
-1. **Perceive (Coarse-to-Fine)**: Read technical metadata (dimensions, FPS, duration, color space, audio streams), analyze audio energy/silence/speech, and inspect bounded visual contact sheets (`3x2` / `3x3` / `4x3`). Never edit blind from filenames.
-2. **Classify Genre & Driver**: Identify whether the edit is driven by **spoken semantics** (talking-head/tutorial), **visual motion & music** (reel/montage), **story & atmosphere** (vlog/documentary), or **message & conversion** (brand/product promo).
-3. **Select Craft Template**: Load the matching template from `references/templates/` and check for asset/prompt conflicts (honest pushback).
-4. **Author the Edit Script**: Write an explicit timeline table, audio plan, overlay plan, and 2–4 verification checkpoints *before* generating timeline JSON.
-5. **Build & Validate**: Translate the Edit Script 1-to-1 into the timeline (`draft.json`) and pass offline validation with zero errors.
-6. **Visual & Audio Self-Inspection**: Render targeted checkpoints and enforce every veto gate in `aesthetic-guardrails.md`. Fix any visual/pacing defect before final export.
+Great editing starts **before** the timeline. Match planning depth to project scale, screen clips in **text/ASR before heavy image sampling**, and never dump raw clips onto a timeline in `001 → 020` filename order.
 
 ---
 
-## 2. Attention Architecture: Hook → Body → Payoff / CTA
+## 1. Track Routing & End-to-End Editorial SOP
 
-| Phase | Time Share | Editorial Goal | Practical Rules |
+- **Fast-Path (`<= 3` source clips AND `<= 3 min` total raw duration AND explicit edit intent)**: Skip full act/theme essays; still check metadata/audio/speech boundaries, write a **5–8 line Mini Edit Plan**, author the timeline, verify 1–2 representative frames, and deliver to preview.
+- **Full Director SOP (`> 3` clips OR `> 3 min` total raw duration OR open-ended creative montage/vlog/promo)**: Walk through Steps `1–7` below:
+
+0. **Benchmark Reference Style *(Optional)***: Deconstruct 1–2 references across **ASL & variance**, **shot-scale mix**, **hook & act proportions**, and **voice / ambient / BGM balance** (learn rhythm; never copy assets).
+1. **Text/ASR-First Footage Audit (先文本/ASR 初筛，后按需看图)**:
+   - **L0 Metadata & Audio Scan**: Batch-scan all files for duration, orientation, FPS, color/Log/HDR, loudness (`integrated_lufs`), and silence/speech windows; drop `< 1.5 s` misfires immediately.
+   - **L1 Word-Level Transcript First**: Reuse existing external subtitle files (`.srt`/`.vtt`/`.ass`/ASR `.json`) if present; otherwise extract `16 kHz` mono audio on speech-bearing clips and transcribe **directly with the multimodal LLM itself** into a word-level subtitle file (`segments[].words[{word, start_ms, end_ms}]`). Prune recording cues, off-topic ramblings, and duplicate NG takes *in text* first.
+   - **L2 Targeted Visual Sampling & Role Grading**: Generate contact sheets (`3x2`–`4x3`) **only for shortlisted candidate clips** (never flood context with 30+ sheets upfront). Tag visual action/emotion, grade roles (**`Hero / Anchor`**, **`A-Roll Spine`**, **`B-Roll Proof/Atmosphere`**, **`Bridge`**, **`Reject`**), and flag conflicts early.
+2. **Theme & Thesis Inference (主题推测)**: Distill user prompt + strongest footage evidence into a **1-sentence Core Thesis (Logline)** and viewer takeaway.
+3. **Tone & Aesthetic Direction (确定调性)**: Separate **Genre** (template choice) from **Tone** across four axes: **(a) Emotional voice**, **(b) Color/exposure mood**, **(c) Typography restraint**, and **(d) Sonic driver** (voice vs. room tone vs. music).
+4. **Footage Curation & Casting (素材选择)**: **Usable != worthy of screen time.** Cast **3–5 Anchor Shots** (*Hook*, *Turn / Climax*, *Payoff*), pair complementary shot scales (`Wide → Medium → Close-Up`), and actively discard redundant or off-theme clips under an explicit compression ratio.
+5. **Storyline Construction (定故事线)**: Break capture chronology when dramatic order is stronger. Organize into **3–5 acts** that pass the **un-shuffleable causality test** (if shuffling acts doesn't weaken the film, it is still a clip dump). **Aggregate same-scene/lighting/outfit clips into `2–4` shot units (`3–20 s`)**—never ping-pong `Scene A → Scene B → Scene A` without explicit callback intent.
+6. **Pacing & Rhythm Choreography (定节奏编排)**: Shape the whole-film **energy & breathing wave** (acceleration clusters vs. calm reading/emotional holds, J/L-cuts, BGM section envelope, and 1–2 cohesive `.yafx` transitions), *then* compile the **Edit Script** (Section 6).
+7. **Timeline Build, Representative Frame Check & Preview Stop**: Build the timeline, validate, inspect 1 overview sheet + `1–3` representative composition frames against `aesthetic-guardrails.md`, and **deliver to interactive preview (never auto-export final media unless explicitly requested)**.
+
+---
+
+## 2. Footage Audit, Hygiene Triage & Active Curation
+
+1. **Head/Tail Recording Cues**: Flag spoken start/stop cues inside the first/final `3.0 s` (*"开始了"*, *"录了"*, *"好了"*, *"rolling"*, *"cut"*) as default skip zones unless candidly humorous.
+2. **Camera Settle vs. Alive Handheld Motion**: Trim initial `0.5–1.5 s` camera-raise/autofocus wobble, `> 1.5 s` tail drag, aimless whip-blur, and pocket misfires—**preserve purposeful handheld energy** (tracking subjects, turning to react, walking cadence).
+3. **Retake Deduplication & Active Curation**: Among segments with `> 60%` transcript overlap, keep **only the cleanest final delivery**. Exclude lukewarm or off-topic clips (`8:1`–`15:1` compression is normal for unscripted shoots).
+4. **Single Silent B-Roll Ceilings**: Never dump raw 15–25 s silent clips uncut:
+   | Pacing Mode | Single Silent B-Roll Ceiling | Typical Use Case |
+   | :--- | :--- | :--- |
+   | **Tight / Fast** | `1.5 – 3.5 s` | Vertical reels, cold-open highlight montages, energetic transitions |
+   | **Standard** | `4.0 – 7.0 s` | Narrative vlog scenes, product B-roll cutaways, travel establishing shots |
+   | **Atmospheric** | `8.0 – 10.0 s` *(hard cap)* | Quiet emotional holds, scenery breathers justified by motion or music |
+5. **Low-Energy Audio Sanity Check**: Cross-check transcripts against audio energy (`< -35` to `-40 dB`) so wind, BGM, or room noise is never transcribed as phantom dialogue.
+
+---
+
+## 3. Storyline Spine, Attention Architecture & Energy Wave
+
+Derive runtime organically from **curated content density, complete speech/action beats, and musical phrasing**:
+
+| Phase | Structural Weight | Storyline & Pacing Role | Practical Rules |
 | :--- | :--- | :--- | :--- |
-| **Hook** | First **1.5–3.0 s** | Earn attention immediately; establish promise or visual intrigue | Start on motion, a strong visual peak, or the sharpest sentence—never on a slow throat-clear, static logo card, or empty fade-in. |
-| **Body** | Middle **75%–85%** | Deliver value, story, or momentum with controlled rhythm | Refresh visual stimulus every **2–5 s** (via shot change, B-roll, subtle punch-in, or clean callout) in short-form; allow **4–8 s** breathing shots in narrative vlogs. Group beats into 2–4 clear chapters or escalations. |
-| **Payoff / CTA** | Final **3–6 s** | Land the emotional resolution or single clear next action | Resolve the musical phrase; show one clean closing statement or CTA card inside safe zones; hold **0.5–1.0 s** of visual/audio tail before fade-out so the ending never feels chopped off. |
+| **Hook / Cold Open** | First **1.5–3.0 s** *(short)* or **4–8 s** *(long)* | Earn attention & establish Theme/Tone; pass the **specificity test** | Start with **sound in second 0–1** (voice, crisp foley, or music—never dead silence) and sharpest action/claim; skip *"大家好，今天…"* filler. |
+| **Body Acts & Energy Wave** | Middle **75%–85%** *(2–5 acts)* | Advance storyline via **tension-and-release waves** | Alternate **acceleration zones** (tight cuts) with **breathing holds** (complete dialogue, `words/3 + 1.0 s` reading holds). Refresh visuals every `2–5 s` in shorts; allow `4–8 s` holds in narrative chapters. |
+| **Payoff / CTA** | Final **3–8 s** *(or ~10% close)* | Land concrete closure or single clear CTA | Callback to opening image/question, candid truth, or safe-zone CTA. **3-step audio resolve**: end BGM on phrase → linger room tone `0.8–1.0 s` → hold `0.5 s` after final word. |
 
 ---
 
-## 3. Cut Grammar & Shot Progression
+## 4. Cut Grammar & Shot Progression
 
-### Core Cut Types
-- **Hard Cut (Default — 85%+ of most edits)**: Instantaneous cut between shots. Works best when paired with motivated action, speech cadence, or musical beats.
-- **Action Cut**: Cut *during* a physical movement (e.g., hand reaching, head turning, door opening) so the viewer's eye follows motion across the splice.
-- **Jump-Cut Management (Speech)**:
-  - Intentional fast-cut rhythm works for energetic talking-head reels, **or** hide jump cuts cleanly using **B-roll overlays** or a **subtle punch-in (`1.10x–1.18x`)** that reframes slightly without degrading resolution.
-- **Shot-Scale Variety**: Avoid cutting between two nearly identical framing sizes of the same subject (creates a jarring "micro-jump"). Alternate scales: **Wide / Establishing → Medium → Close-up / Detail**.
-
-### J-Cuts & L-Cuts (The Secret to Seamless Flow)
-Never treat video and audio boundaries as glued together when bridging dialogue or scenes:
-- **J-Cut (Audio Leads Video by `300–1200 ms`)**: The next shot's voice or ambient sound enters *before* the picture cuts. Pulls the viewer naturally into the next scene and eliminates "slideshow" stiffness.
-- **L-Cut (Audio Trails Video by `300–1200 ms`)**: The current speaker's voice continues over the incoming B-roll or reaction shot. Ideal for illustrating what a speaker is describing while keeping visual momentum.
+- **Hard Cut (Default — 85%+ of most edits)** & **Cut-Priority Hierarchy**: **Speech completion & key physical action completion > musical beat**—align section borders to musical phrases rather than slicing unfinished actions to hit a drum beat.
+- **Jump-Cut Coverage & Shot-Scale Variety**: Cover speech jump cuts with **B-roll L-cuts** or **subtle center punch-ins (`1.10x–1.18x`)**. Alternate **Wide → Medium → Close-up** to avoid jarring micro-jumps.
+- **J-Cuts & L-Cuts (`300–1200 ms`)**: Let incoming voice/ambience lead picture (**J-cut**) or trailing speech continue over incoming B-roll (**L-cut**) to eliminate slideshow stiffness.
+- **Cohesive `.yafx` Transitions**: When a cut needs a visual bridge beyond a hard cut, bind an external `.yafx` package (or generate one when shader tooling is available) matched to energy (`180–350 ms` kinetic, `300–500 ms` spatial wipe, `450–800 ms` optical dissolve). Keep 1–2 consistent styles, clear titles beforehand, and verify source handle margins.
 
 ---
 
-## 4. Audio-Visual Beat Alignment & Mixing Discipline
+## 5. Speech Boundary Integrity, Clip Leveling & Section BGM Mixing
 
-### Speech & Dialogue Pacing
-- **Breath Padding**: Keep **`40–80 ms`** of natural room tone/breath around trimmed speech segments. Cutting at exact `0 ms` zero-crossings sounds robotic and anxious.
-- **Micro-Fades**: Apply **`15–30 ms`** audio fade-in / fade-out on every spliced dialogue clip to prevent digital clicks/pops.
-- **Pause Preservation by Genre**:
-  - Talking-head / short-form: trim silences `> 300–400 ms` and filler stumbles.
-  - Narrative vlog / documentary: preserve deliberate emotional pauses (`500–1200 ms`) and environmental room tone.
+### Speech Boundary Integrity & Unified Breath Margins
+- **Zero Mid-Utterance Truncation, Mid-Sentence Split & Readback**: Never round spoken cuts to whole seconds. Enclose full semantic clauses; split into **two sequential clips** when cutting a mid-sentence filler/stumble; keep the final clean take on retakes, and read back the concatenated transcript for smooth grammar.
+- **Unified Breath-Padding Rule (By Signal Source)**:
+  - **Waveform / Silence-Edge Cuts**: Keep **`40–80 ms`** of natural breath padding around spoken phrases.
+  - **Word-Level ASR Timestamp Cuts**: Pad **`80–120 ms` before** speech onset (protecting quiet leading syllables like *"不" / "我" / "你"*) and **`150–220 ms` after** speech end unless bridged via J/L-cut.
+- **Micro-Fades & Pause Policy**: Add **`15–30 ms`** audio fade-in/out on every dialogue splice. Trim silences `> 300–400 ms` in talking-head/tutorials; preserve `500–1200 ms` emotional pauses in narrative vlogs/documentaries.
 
-### Music & Beat-Synced Cutting
-- **Anticipate the Beat**: Cutting **`0–50 ms` ahead** of a strong musical transient (kick/snare/drop) feels tighter and more human than cutting late.
-- **Match Energy to Shot Duration**:
-  - Intro / build-up: `1.5–3.0 s` per shot.
-  - Chorus / drop / peak energy: `0.6–1.5 s` per shot (never faster than `0.4 s` unless purely abstract percussion flashes—viewers need ~0.5 s to parse a new subject).
-  - Outro / resolve: lengthen back to `2.0–4.0 s` as music resolves.
-- **Camera Audio Hygiene**: Mute noisy/windy camera audio (`has_audio: false` or volume `0`) on pure B-roll montage shots, or blend clean ambient audio softly (`-18` to `-24 dB`) beneath BGM for texture.
-
-### Loudness & BGM Ducking Targets
-- **Platform Integrated Loudness**:
-  - YouTube / TikTok / Douyin / Bilibili / Reels: **`-14 LUFS`** (True Peak `<= -1.0 dBTP`).
-  - Podcast / long-form voiceover: **`-16 LUFS`**.
-- **BGM Under Speech**: Duck BGM to **`-24` to `-30 dB`** (roughly `10–16 dB` below dialogue) with smooth **`200–400 ms`** volume ramps—never abrupt cliff drops.
+### Music Timing, Clip LUFS Leveling & Clean 2-State BGM Envelope
+- **Beat & Micro-SFX Timing**: Cut **`0–50 ms` ahead** of musical transients (`0.6–1.5 s`/shot in drops, `>= 0.45 s` floor). Start transitional `whoosh/swell` SFX (`-18` to `-24 dB`, linear `0.06–0.12`) **`~150 ms` early** and land discrete `pop/tick` accents at **`+0–50 ms`**. Mute noisy camera audio on pure B-roll.
+- **Clip-Level Dialogue Leveling (Executable Formula)**: Match spoken clips recorded at different distances by adjusting clip linear `volume` from measured `integrated_lufs` toward a shared dialogue target (e.g., `-16 LUFS`): `volume = 10 ^ ((target_lufs - measured_lufs) / 20)`.
+- **Section-Level 2-State BGM Envelope (No Rollercoaster Keyframe Spam)**:
+  - Avoid writing dozens of per-word or 3-tier micro-ducking keyframes. Shape BGM with a **clean 2-state section envelope** (`300 ms` pre-duck, `600 ms` recovery, **bridging speech pauses `< 0.8 s`** without pumping):
+    1. **Dialogue / Active Foley Sections**: Hold BGM steady at **`-20` to `-26 dB`** (linear `volume` **`0.05–0.10`**; or `0.15–0.22` under non-speech tactile foley chapters).
+    2. **Pure Visual / Montage Sections**: Lift BGM cleanly to **`-3` to `-8 dB`** (linear `volume` **`0.40–0.70`**).
+  - Normalize to **`-14 LUFS`** (`-16 LUFS` for podcasts/lectures) **once on the final master export preset**. Specify BGM intent as **`Genre · Mood · Instruments · Tempo (BPM)`** (`BPM delta < 20` across multi-track edits).
 
 ---
 
-## 5. Standard Edit Script Format
-
-Produce this structured **Edit Script** before authoring `draft.json` or any timeline file:
+## 6. Standard Edit Script Format *(Full Director SOP)*
 
 ```markdown
 ## Edit Script: <Project Title>
 
 ### 1. Deliverable Spec
-- **Genre & Template**: <Talking-Head | 9:16 Vertical Reel | Vlog | Brand Promo>
-- **Canvas & FPS**: `<width>x<height>` (`9:16` / `16:9`), `<fps>` fps
-- **Color Workflow / Export Preset**: `<e.g., sdr_rec709 / youtube_1080p_sdr>`
-- **Target Duration**: `~<seconds>s`
-- **Loudness Target**: `<e.g., -14 LUFS>`
-- **Asset Conflicts / Framing Decisions**: <Explicit note on any aspect-ratio 3-Zone layout, tone clash, or missing handles>
+- **Genre & Template**: <Talking-Head | 9:16 Vertical Reel | Vlog | Brand Promo | Tutorial & Screencast>
+- **Canvas, FPS & Export Preset**: `<width>x<height>` (`9:16` / `16:9`), `<fps>` fps, `<workflow / preset>`, `<e.g., -14 LUFS>`
+- **Derived Duration & Compression Ratio**: `~<seconds>s` from `~<raw_seconds>s` raw media (`<kept>/<total>` clips, `<ratio>:1`)
+- **Audit & Asset Conflicts**: <Skipped retakes/cues, aspect 3-Zone/diptych framing, tone clash, or handle limits>
 
-### 2. Shot List & Timeline Table
-| # | Timeline `[start, end)` ms | Asset | Source `in` ms | Speed | Scale / Framing | Purpose / Visual Beat | Transition & Handle Check |
-|---|---|---|---|---|---|---|---|
-| 1 | `0 – 2500` | `clip_a.mp4` | `1200` | `1.0x` | `1.0` (3-Zone) | Hook: strongest visual + headline | Hard cut |
-| 2 | `2500 – 5500` | `clip_b.mp4` | `4000` | `1.0x` | `1.12` punch-in | Key point 1 (L-cut from #1 audio) | `cross_dissolve` 400ms (≥200ms handle verified) |
+### 2. Creative Brief, Storyline & Pacing Wave
+- **Theme / Core Thesis (1-Line Logline)**: <what this film is truly about & viewer takeaway>
+- **Tone & Aesthetic Lock**: <emotional voice · color mood · typography restraint · sonic driver>
+- **Curation & Casting Logic**: <Anchor shots (`Hook`, `Turn/Climax`, `Payoff`) + why redundant/off-theme clips were excluded>
+- **Storyline Spine (3–5 Un-Shuffleable Acts)**: `Act 1 (<hook>)` → `Act 2 (<progression/turn>)` → `Act 3 (<payoff>)`
+- **Pacing & Energy Curve**: <fast clusters vs. breathing/reading holds, J/L-cuts, 2-state BGM envelope, `.yafx` bridges>
 
-> **Handle Rule**: Verify `source_span = (end - start) * speed`, plus unused source media on both sides whenever using handle-based transitions.
+### 3. Shot List & Timeline Table
+| # | Act | Timeline `[start, end)` ms | Asset | Source `in` ms | Speed | Scale / Framing | Narrative / Visual Beat | Transition & Handle Check |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Act 1 | `0 – <t1>` | `clip_hook.mp4` | `1200` | `1.0x` | `1.0` (3-Zone) | Hook anchor: strongest action/claim | Hard cut |
+| 2 | Act 2 | `<t1> – <t2>` | `clip_body.mp4` | `4000` | `1.0x` | `1.12` punch-in | Key beat 1 (L-cut from #1 audio) | `<external .yafx>` 400ms (≥200ms handle) |
 
-### 3. Audio Plan
-- **Dialogue / Primary Audio**: <trim rules, breath padding 40–80ms, micro-fades 20ms, J/L cut offsets>
-- **Ambient / SFX**: <muted B-roll clips, retained room tone level, subtle risers/whooshes if justified>
-- **BGM**: <track name, start offset, ducking keyframes under speech `-26 dB`, outro fade `1500 ms`>
+### 4. Audio & Word-Level Subtitle Plan
+- **Dialogue & Subtitles**: <LUFS gain leveling, breath margins (`40–80ms` waveform / `80–120ms` & `150–220ms` word-ASR), `20ms` fades, `.asr.json`/`.srt` binding>
+- **BGM & Ambient**: <BGM brief (`Genre · Mood · Instruments · BPM`), 2-state linear volume envelope (`0.05–0.10` speech / `0.40–0.70` montage), muted B-roll>
 
-### 4. Overlays, Titles & Subtitles Plan
-- **Palette**: Primary `#FFFFFFFF`, Accent `#<HEX>` (max 1 accent), Pill `#000000AA`
-- **Opening Title / Hook**: `<text>`, placement inside safe zone, `ease_out` in / `ease_in` out (exits before first major transition)
-- **Subtitles**: <position above 16% bottom margin, 1–2 lines max, clean weight hierarchy>
-- **Effects**: <at most 1 focal effect per moment; zero stacked AI-slop>
+### 5. Overlays, Typography & `.yafx` Plan
+- **Palette & Layout**: Primary `#FFFFFFFF`, Accent `#<HEX>` (max 1), Pill `#000000AA`, `2–3` grid anchors, `(chars/4.5 + 1.0s)` reading hold
+- **Effects (`.yafx`)**: <external `.yafx` packages declared in `assets{}`; max 1 focal effect per moment>
 
-### 5. Step 6 Verification Checkpoints
-1. **`<ms>`** — Opening title peak + safe-zone & face-clearance check
-2. **`<ms>`** — Aspect-ratio framing / B-roll transition midpoint check
-3. **`<ms>`** — Longest subtitle line wrap & legibility check
-4. **`<ms>`** — Closing CTA / color continuity check
+### 6. Representative Visual Checkpoints (1 Overview Sheet + 1–3 Frames)
+1. **`<ms>` (Hook & Title Composition)** — Safe-zone margins, `>= 4.5:1` contrast, and face/subject clearance
+2. **`<ms>` (Mixed-Aspect / Zoomed Framing)** — 3-Zone/diptych or punch-in sharpness (`scale <= 1.8x`)
+3. **`<ms>` (Densest 2-Line Subtitle / Callout & Color Grade)** — Balanced line wrap, zero UI obstruction, and clean Log/HDR conversion
 ```
