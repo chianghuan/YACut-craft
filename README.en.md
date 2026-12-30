@@ -31,7 +31,7 @@ The YACut ecosystem separates **rendering mechanics**, **agent execution**, and 
 | :--- | :--- | :--- |
 | **[YACut-cli](https://github.com/chianghuan/YACut-cli)** | Cross-platform C++20 deterministic video/audio/color/GPU rendering engine (`yacut` CLI / SDK) | AGPLv3 / Commercial |
 | **[YACut-plugin](https://github.com/chianghuan/YACut-plugin)** | Unified agent entry skill (`yacut-editor`, bundling `references/craft/`), Draft v1 schema references, & Review Deck MCP | MIT |
-| **[YACut-craft](https://github.com/chianghuan/YACut-craft)** *(this repo)* | Upstream pure-Markdown editorial craft & template source repo: aesthetic guardrails, fast/full director SOP, & 5 industry templates (bundled via `YACut-plugin`) | **MIT** |
+| **[YACut-craft](https://github.com/chianghuan/YACut-craft)** *(this repo)* | Upstream pure-Markdown editorial craft & template source repo: aesthetic guardrails, fast/full director SOP, & 6 industry templates (bundled via `YACut-plugin`) | **MIT** |
 
 ---
 
@@ -59,6 +59,7 @@ The YACut ecosystem separates **rendering mechanics**, **agent execution**, and 
 | **Narrative Vlog** | Vlog 叙事 | [`vlog.md`](skills/yacut-craft/references/templates/vlog.md) | Travel stories, daily life, behind-the-scenes diaries (dual cold-open archetypes, chapter curation, BGM style matrix) |
 | **Brand & Product Promo** | 品牌/产品宣传片 | [`brand-promo.md`](skills/yacut-craft/references/templates/brand-promo.md) | Product launches, commercials, hero brand films |
 | **Tutorial & Screencast** | 教程与录屏讲解 | [`tutorial-screencast.md`](skills/yacut-craft/references/templates/tutorial-screencast.md) | Coding/IDE walkthroughs, SaaS & software tutorials (`>= 1080p` UI text clarity & wait/typing speed compression) |
+| **Commentary & Recap** | 解说混剪 | [`commentary-recap.md`](skills/yacut-craft/references/templates/commentary-recap.md) | Film/series recaps, game/event breakdowns, highlight essays (tight narration interleaved with un-narrated original-audio peaks & 3-layer ducking) |
 
 ---
 
@@ -96,7 +97,8 @@ YACut-craft/
                 ├── vertical-reel.md
                 ├── vlog.md
                 ├── brand-promo.md
-                └── tutorial-screencast.md
+                ├── tutorial-screencast.md
+                └── commentary-recap.md
 ```
 
 ---

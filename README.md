@@ -31,7 +31,7 @@ YACut 生态将**渲染引擎**、**Agent 执行插件**与**剪辑美学技艺*
 | :--- | :--- | :--- |
 | **[YACut-cli](https://github.com/chianghuan/YACut-cli)** | 跨全端 C++20 确定性音视频、色彩管理与 GPU 渲染引擎（`yacut` CLI / SDK） | AGPLv3 / Commercial |
 | **[YACut-plugin](https://github.com/chianghuan/YACut-plugin)** | Agent 统一入口技能（`yacut-editor`，内置 `references/craft/`）、Draft v1 规范参考与 Review Deck MCP | MIT |
-| **[YACut-craft](https://github.com/chianghuan/YACut-craft)** *（本仓库）* | 纯 Markdown 剪辑美学与行业模板上游源仓：审美红线、快慢分流导演 SOP 与 5 套行业模板（自动合入 `YACut-plugin` 分发） | **MIT** |
+| **[YACut-craft](https://github.com/chianghuan/YACut-craft)** *（本仓库）* | 纯 Markdown 剪辑美学与行业模板上游源仓：审美红线、快慢分流导演 SOP 与 6 套行业模板（自动合入 `YACut-plugin` 分发） | **MIT** |
 
 ---
 
@@ -59,6 +59,7 @@ YACut 生态将**渲染引擎**、**Agent 执行插件**与**剪辑美学技艺*
 | **Vlog 叙事** | Narrative Vlog | [`vlog.md`](skills/yacut-craft/references/templates/vlog.md) | 旅行记录、日常故事、幕后花絮（双片头范式、反流水账章节、环境声与 BGM 风格映射） |
 | **品牌/产品宣传片** | Brand & Product Promo | [`brand-promo.md`](skills/yacut-craft/references/templates/brand-promo.md) | 产品发布、商业广告与品牌形象片 |
 | **教程与录屏讲解** | Tutorial & Screencast | [`tutorial-screencast.md`](skills/yacut-craft/references/templates/tutorial-screencast.md) | 编程/IDE 实操、软件 SaaS 教学、工作流演示（`>= 1080p` 字体锐度保护与等待段倍速压缩） |
+| **解说混剪** | Commentary & Recap | [`commentary-recap.md`](skills/yacut-craft/references/templates/commentary-recap.md) | 影视/剧集解说、游戏/赛事复盘、发布会/新闻混剪（解说旁白与原声情绪爆点交替留白 + 三层混音闪避） |
 
 ---
 
@@ -96,7 +97,8 @@ YACut-craft/
                 ├── vertical-reel.md
                 ├── vlog.md
                 ├── brand-promo.md
-                └── tutorial-screencast.md
+                ├── tutorial-screencast.md
+                └── commentary-recap.md
 ```
 
 ---

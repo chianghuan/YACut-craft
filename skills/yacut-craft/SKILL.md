@@ -5,7 +5,7 @@ description: >-
   full-director routing, text/ASR-first footage triage, storyline construction,
   pacing choreography, speech-boundary integrity, and industry editing
   templates (talking-head, 9:16 vertical reel, narrative vlog, brand promo,
-  tutorial/screencast) for AI video-editing agents. Use before analyzing raw
+  tutorial/screencast, commentary/recap) for AI video-editing agents. Use before analyzing raw
   clips, shaping a storyline, planning an Edit Script, choosing
   cuts/transitions/typography, or performing visual composition self-review.
 version: "1.2.0"
@@ -37,7 +37,7 @@ Choose workflow depth by **clip count, cumulative raw duration, and prompt speci
 ### 1. Aesthetic Guardrails (Always Apply)
 Load **[references/aesthetic-guardrails.md](references/aesthetic-guardrails.md)** before choosing framing, transitions, or typography:
 - **Bidirectional Aspect Integrity (`scale <= 1.8x`)**: Never force-fill `16:9` into `9:16` (default to **3-Zone Framed Vertical Layout**) or `9:16` into `16:9` (exclude stray vertical clips from fast landscape montages, or frame essential vertical story clips via diptych/triptych or dimmed backdrop). Protect `>= 1080p` sharpness on text-dense screen captures.
-- **Editorial Restraint, Motion Physics & Visual Craft Layers**: Default to clean hard cuts; sync *small local accents* (never whole-frame zoom/flash spam) to beats; scale overlays from `0.90–0.96` (never `0.0`) with `60–120 ms` stagger; keep 1–2 cohesive `.yafx` transition styles (including on-demand bare-directory `.yafx` packages) and zero fake player progress bars. Cap procedural vector callouts/charts (`type: "generator"`) at `1–2` clarifying elements (zero PPT clutter), reserve bold `1–3` word Track Matte cutouts (`tracks[].matte`) for `1–2` hero beats, and prefer **one unified adjustment layer** over duplicate per-clip color filters.
+- **Editorial Restraint, Motion Physics & Visual Craft Layers**: Default to clean hard cuts; sync *small local accents* (never whole-frame zoom/flash spam) to beats; scale overlays from `0.90–0.96` (never `0.0`) with `60–120 ms` stagger; keep 1–2 cohesive `.yafx` transition styles (including on-demand bare-directory `.yafx` packages) and zero fake player progress bars. Cap procedural vector callouts/charts (`type: "graphic"`) at `1–2` clarifying elements (zero PPT clutter), reserve bold `1–3` word Track Matte cutouts (`tracks[].matte`) for `1–2` hero beats, and prefer **one unified adjustment layer** over duplicate per-clip color filters.
 - **Typography, Reading Time & Safe Zones**: 1 neutral text color + at most 1 restrained accent; `>= 28 px` on `1080p` (`>= 4.5:1` contrast); hold post-entrance text for `words/3 + 1.0 s` (`chars/4.5 + 1.0 s`); use monospace fonts or fixed-edge anchors for live counters and real word timestamps for karaoke; protect faces, active UI targets, and `9:16` platform UI margins.
 - **Honest Pushback & Zero Fabrication**: Flag real asset/prompt conflicts upfront, and never invent unrecorded emotions, plot events, or metrics in captions.
 
@@ -60,6 +60,7 @@ Enforce **Priority Hierarchy**: **`User Explicit Intent > Stage 2 Director Funne
 | **Narrative / Travel / Lifestyle Vlog** | Vlog 叙事 | [templates/vlog.md](references/templates/vlog.md) | Proactive story proposal, chapter curation, live room tone, J/L cuts, Turn Quiet Drop |
 | **Brand Film / Product Launch / Promo** | 品牌/产品宣传片 | [templates/brand-promo.md](references/templates/brand-promo.md) | Problem-to-solution arc, hero product framing, disciplined brand palette, steady CTA |
 | **Tutorial / Screencast / Walkthrough** | 教程与录屏讲解 | [templates/tutorial-screencast.md](references/templates/tutorial-screencast.md) | Outcome-first hook, `>= 1080p` UI legibility, wait/typing speed compression, clear cursor/terminal |
+| **Commentary / Recap & Highlight Mix** | 解说混剪 | [templates/commentary-recap.md](references/templates/commentary-recap.md) | Tight punctuated narration interleaved with un-narrated original-audio emotional peaks & 3-layer ducking |
 
 - **When NO Template Matches or the User Rejects Templates** *(see [pacing-and-storyboard.md](references/pacing-and-storyboard.md) §1.5)* — **do NOT load any `templates/*.md` and never shoehorn**:
   - **User Rejects Templates / Chronological Clean Assembly / User Script**: Preserve capture order (or user script), prune only dead air/misfires/retakes, skip forced 3-act shuffling, hyper-hooks, unrequested titles, and unrequested BGM, while keeping Stage 1/4 physical & audio guardrails.
