@@ -43,7 +43,7 @@ Load **[references/aesthetic-guardrails.md](references/aesthetic-guardrails.md)*
 
 ### 2. Text/ASR-First Triage & 6-Step Pre-Edit Director Funnel *(Full Director SOP)*
 Load **[references/pacing-and-storyboard.md](references/pacing-and-storyboard.md)** and run the funnel in order before writing timeline milliseconds:
-1. **Text/ASR-First Footage Audit (先文本/ASR 初筛，后按需看图)**: Run metadata + audio loudness/silence scan across all clips first; acquire **word-level transcripts** (existing external subtitles first, otherwise extract audio for multimodal model transcription) to prune misfires, recording cues, and duplicate NG takes *in text* before sampling visual contact sheets on shortlisted clips (`Hero / A-roll / B-roll / Bridge / Reject`).
+1. **Text/ASR-First Footage Audit (先文本/ASR 初筛，后按需看图)**: Run metadata + audio loudness/silence scan across all clips first (plus **BGM BPM, beat-timestamp & energy-drop analysis** for beat-synced / music-driven edits); acquire **word-level transcripts** (existing external subtitles first, otherwise extract audio for multimodal model transcription) to prune misfires, recording cues, and duplicate NG takes *in text* before sampling visual contact sheets on shortlisted clips (`Hero / A-roll / B-roll / Bridge / Reject`).
 2. **Theme Inference (主题推测)**: Distill user intent + strongest asset evidence into a **1-sentence Core Thesis (Logline)**.
 3. **Tone & Aesthetic Direction (确定调性)**: Separate *Genre* from *Tone*—lock emotional voice, color feel, typography restraint, and sonic driver.
 4. **Shot Curation & Casting (素材选择)**: *Usable != worthy of screen time.* Anchor on 3–5 Hero shots (`Hook`, `Peak/Turn`, `Payoff`), pair complementary shot scales, and actively discard redundant/off-theme clips.
@@ -68,7 +68,7 @@ Enforce **Priority Hierarchy**: **`User Explicit Intent > Stage 2 Director Funne
   - **Hybrid / Reference-Driven**: For multi-mode films (e.g., *Vlog + mid-video software demo*), load **1 primary spine template** and apply secondary rules only to the bounded chapter; when given a **reference video**, extract its measured ASL, act proportions, and audio mix (`pacing-and-storyboard.md` Step 0) to override default template timings.
 
 ### 4. Composition & Editorial Veto Gates (Hard Fail Before Delivery)
-Inspect representative rendered frames (overview sheet + `1–3` key composition/caption frames). **FAIL and revise** if **any** of the following is true:
+Inspect representative rendered frames (overview sheet + `1–3` key composition/caption frames) and run **draft-level audio mix verification** (moment-level track balance, LRA, and silent-gap scan). **FAIL and revise** if **any** of the following is true:
 - [ ] Main subject or UI/code text is cropped off-frame, cut in half, or softened/blurry from `scale > 1.8`.
 - [ ] Title, subtitle, or PiP overlaps a face, active UI target, or outgoing text, clips at canvas edges, collides with `9:16` platform UI chrome, lacks `>= 4.5:1` contrast, flashes faster than reading time, or jitters from per-frame `font_size` animation / unanchored live counters.
 - [ ] Frame composition looks accidental (raw unframed black pillarboxes/letterboxes, dead opaque black title slates, or frozen last-frame padding).
