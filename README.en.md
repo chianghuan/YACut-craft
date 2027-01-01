@@ -15,7 +15,7 @@
 [![License](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
 > [!NOTE]
-> **Active Pre-1.0 Development**: This repository maintains the pure-Markdown editorial craft rules and industry templates bundled directly into **[`YACut-plugin`](https://github.com/chianghuan/YACut-plugin)** (`skills/yacut-editor/references/craft/`) for unified distribution across mainstream AI agents. Prebuilt `yacut` binaries are still being prepared — you currently need to build [`YACut-cli`](https://github.com/chianghuan/YACut-cli) from source and place `yacut` on `PATH`.
+> **Active Pre-1.0 Development**: This repository maintains the pure-Markdown editorial craft rules and industry templates bundled directly into **[`YACut-plugin`](https://github.com/chianghuan/YACut-plugin)** (`skills/yacut/references/craft/`) for unified distribution across mainstream AI agents. Prebuilt `yacut` binaries are still being prepared — you currently need to build [`YACut-cli`](https://github.com/chianghuan/YACut-cli) from source and place `yacut` on `PATH`.
 
 ---
 
@@ -30,7 +30,7 @@ The YACut ecosystem separates **rendering mechanics**, **agent execution**, and 
 | Repository | Role | License |
 | :--- | :--- | :--- |
 | **[YACut-cli](https://github.com/chianghuan/YACut-cli)** | Cross-platform C++20 deterministic video/audio/color/GPU rendering engine (`yacut` CLI / SDK) | AGPLv3 / Commercial |
-| **[YACut-plugin](https://github.com/chianghuan/YACut-plugin)** | Unified agent entry skill (`yacut-editor`, bundling `references/craft/`), Draft v1 schema references, & Review Deck MCP | MIT |
+| **[YACut-plugin](https://github.com/chianghuan/YACut-plugin)** | Unified agent entry skill (`yacut`, bundling `references/craft/`), Draft v1 schema references, & Review Deck MCP | MIT |
 | **[YACut-craft](https://github.com/chianghuan/YACut-craft)** *(this repo)* | Upstream pure-Markdown editorial craft & template source repo: aesthetic guardrails, fast/full director SOP, & 6 industry templates (bundled via `YACut-plugin`) | **MIT** |
 
 ---
@@ -68,7 +68,7 @@ The YACut ecosystem separates **rendering mechanics**, **agent execution**, and 
 > [!IMPORTANT]
 > **Do NOT install or load this repository standalone**: `YACut-craft` defines only editorial methodology, aesthetic guardrails, and genre templates—it **does not include `yacut` CLI command syntax, Draft v1 JSON schema rules, or the YACut Review Deck preview loop**. Loading `YACut-craft` without `YACut-plugin` leaves the agent without execution tooling documentation.
 
-Install **[`YACut-plugin`](https://github.com/chianghuan/YACut-plugin)** directly instead—`YACut-plugin` vendors and bundles the full `YACut-craft` library under `skills/yacut-editor/references/craft/` across both its Git repository and all platform release ZIPs (`yacut-editor-antigravity.zip`, `yacut-editor-doubao.zip`, and `yacut-editor-common.zip`):
+Install **[`YACut-plugin`](https://github.com/chianghuan/YACut-plugin)** directly instead—`YACut-plugin` vendors and bundles the full `YACut-craft` library under `skills/yacut/references/craft/` across both its Git repository and all platform release ZIPs (`yacut-antigravity.zip`, `yacut-doubao.zip`, and `yacut-common.zip`):
 
 - **Multi-Platform Quick Install**: Follow the [`YACut-plugin` Installation Guide](https://github.com/chianghuan/YACut-plugin/blob/main/README.en.md#quick-install-by-platform) (e.g., `npx skills add chianghuan/YACut-plugin` or platform release archives).
 - **Purpose of This Repository**: Serves as the upstream editorial craft specification and open contribution hub for community industry templates.
@@ -116,7 +116,7 @@ Community PRs for new vertical templates (e.g., *podcast clips*, *game highlight
    - **Visual Layout & Safe Zones**: Typography hierarchy, subtitle placement, and aspect-mismatch fallback (`scale <= 1.8x`).
    - **Genre-Specific Anti-Patterns**: Concrete AI-slop mistakes to avoid.
    - **Elastic Phase Skeleton & Representative Checkpoints**: Duration-agnostic phase/slot skeleton table + 3 representative composition/caption checkpoints.
-3. **Register Your Template**: Add a row to the template selection table in `skills/yacut-craft/SKILL.md` and the catalog tables in `README.md` / `README.en.md` (once merged, `YACut-plugin`'s sync/release check bundles it into `yacut-editor` and verifies link coverage).
+3. **Register Your Template**: Add a row to the template selection table in `skills/yacut-craft/SKILL.md` and the catalog tables in `README.md` / `README.en.md` (once merged, `YACut-plugin`'s sync/release check bundles it into `yacut` and verifies link coverage).
 4. **Stay Lean**: Target ~100–160 lines per template so agents can execute it directly without context bloat.
 
 ---

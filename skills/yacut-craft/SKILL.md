@@ -21,7 +21,7 @@ metadata:
 
 Apply real-world editorial judgment, visual restraint, and genre-appropriate pacing to every video edit. **Technical validity (passing validation, zero black frames) is necessary but never sufficient.**
 
-> **IMPORTANT — Do Not Use Standalone**: `yacut-craft` is the upstream editorial library automatically bundled inside **[`yacut-editor`](https://github.com/chianghuan/YACut-plugin)** (`skills/yacut-editor/references/craft/`). Do **not** install `yacut-craft` without `yacut-editor`. If this file was accidentally loaded standalone, **load `yacut-editor` (`SKILL.md`) before touching any media files**—all media probing, `16 kHz` audio extraction, contact-sheet inspection, Draft v1 JSON authoring, validation, and YACut Review Deck preview delivery must run through `yacut` CLI / `yacut-editor` (never improvise with `ffmpeg`, `ffprobe`, or external `whisper`).
+> **IMPORTANT — Do Not Use Standalone**: `yacut-craft` is the upstream editorial library automatically bundled inside **[`yacut`](https://github.com/chianghuan/YACut-plugin)** (`skills/yacut/references/craft/`). Do **not** install `yacut-craft` without `yacut`. If this file was accidentally loaded standalone, **load `yacut` (`SKILL.md`) before touching any media files**—all media probing, `16 kHz` audio extraction, contact-sheet inspection, Draft v1 JSON authoring, validation, and YACut Review Deck preview delivery must run through `yacut` CLI / `yacut` (never improvise with `ffmpeg`, `ffprobe`, or external `whisper`).
 
 ---
 
